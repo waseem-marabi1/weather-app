@@ -18,7 +18,6 @@ const geocode = (address, callback) => {
             return callback('Location not found. Please check the country or city name.', undefined)
         }
 
-        // Mapbox returns coordinates in this order: longitude, latitude.
         callback(undefined, {
             latitude: response.body.features[0].center[1],
             longitude: response.body.features[0].center[0]
