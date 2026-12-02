@@ -50,7 +50,7 @@ app.get('/weather', (req, res) => {
 })
 
 app.get('*', (req, res) => {
-    res.status(404).send('404 Page Not Found')
+    res.send('404 Page Not Founded')
 })
 
 app.listen(port, () => {
