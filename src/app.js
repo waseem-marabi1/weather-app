@@ -23,13 +23,11 @@ app.get('/', (req, res) => {
 })
 
 app.get('/weather', (req, res) => {
-    if (typeof req.query.address !== 'string' || !req.query.address.trim()) {
-        return res.send({ error: 'Please enter a country or city name.' })
+    if (!req.query.address) {
+        return res.send({ error: 'You must provide address' })
     }
 
-    const address = req.query.address.trim()
-
-    geocode(address, (error, data) => {
+    geocode(req.query.address, (error, data) => {
         if (error) {
             return res.send({ error })
         }
@@ -40,7 +38,7 @@ app.get('/weather', (req, res) => {
             }
 
             res.send({
-                country: address,
+                country: req.query.address,
                 latitude: data.latitude,
                 longitude: data.longitude,
                 temperature: forecastData

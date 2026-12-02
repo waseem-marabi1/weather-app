@@ -29,7 +29,7 @@ body {
     text-align: center;
 }
 
-h1 {
+h2 {
     margin: 0 0 25px;
     font-size: 36px;
     line-height: 1.2;
@@ -44,14 +44,6 @@ form {
     flex-direction: column;
     align-items: center;
     gap: 15px;
-}
-
-.input-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
 }
 
 input {
@@ -88,16 +80,6 @@ button:hover {
     background-color: #006d88;
 }
 
-button:disabled {
-    cursor: wait;
-    opacity: 0.85;
-}
-
-input:focus-visible, button:focus-visible {
-    outline: 3px solid #8ce7fa;
-    outline-offset: 4px;
-}
-
 #results {
     margin-top: 22px;
 }
@@ -118,14 +100,6 @@ input:focus-visible, button:focus-visible {
     overflow-wrap: anywhere;
 }
 
-.result-icon {
-    flex-shrink: 0;
-    width: 26px;
-    font-size: 27px;
-    color: #99eaff;
-    text-align: center;
-}
-
 #error {
     margin: 22px 0 0;
     padding: 13px;
@@ -136,36 +110,13 @@ input:focus-visible, button:focus-visible {
     line-height: 1.5;
 }
 
-#loading {
-    margin: 18px 0 0;
-    font-size: 14px;
-}
-
-.spinner {
-    display: inline-block;
-    width: 19px;
-    height: 19px;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-top-color: #ffffff;
-    border-radius: 50%;
-    vertical-align: middle;
-    animation: spin 0.8s linear infinite;
-}
-
-[hidden] {
+.result-row:empty, #error:empty {
     display: none;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
 }
 
 @media (max-width: 440px) {
     .weather-card { padding: 30px 22px; }
-    h1, .weather-icon { font-size: 30px; }
+    h2, .weather-icon { font-size: 30px; }
     .result-row { padding: 15px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .spinner { animation: none; }
-}

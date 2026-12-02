@@ -1,27 +1,24 @@
 const request = require('request')
 
 const geocode = (address, callback) => {
-    const token = process.env.MAPBOX_TOKEN
-    if (!token) {
-        return callback('Location service is not configured.', undefined)
-    }
-    const url = 'https://api.mapbox.com/geocoding/v5/mapbox.places/' + encodeURIComponent(address) + '.json?limit=1&access_token=' + token
+    const geocodeUrl = 'https://api.mapbox.com/geocoding/v5/mapbox.places/' + address + '.json?access_token=' + process.env.MAPBOX_TOKEN
 
-    request({ url, json: true, timeout: 15000 }, (error, response) => {
+    request({ url: geocodeUrl, json: true }, (error, response) => {
         if (error) {
-            return callback('Unable to connect to the location service. Please try again.', undefined)
+            callback('Unable to connect geocde service', undefined)
         }
-        if (!response.body || response.statusCode !== 200 || response.body.message) {
-            return callback('The location service is unavailable. Please try again later.', undefined)
+        else if (response.body.message) {
+            callback(response.body.message, undefined)
         }
-        if (!response.body.features || response.body.features.length === 0) {
-            return callback('Location not found. Please check the country or city name.', undefined)
+        else if (response.body.features.length == 0) {
+            callback('Your search is invalid', undefined)
         }
-
-        callback(undefined, {
-            latitude: response.body.features[0].center[1],
-            longitude: response.body.features[0].center[0]
-        })
+        else {
+            callback(undefined, {
+                latitude: response.body.features[0].center[1],
+                longitude: response.body.features[0].center[0]
+            })
+        }
     })
 }
 
